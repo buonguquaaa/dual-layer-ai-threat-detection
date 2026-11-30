@@ -1,0 +1,134 @@
+{
+  "dataset_name": "eve",
+  "eve_file": "C:\\Users\\tom\\Desktop\\đè tem\\outputs\\suricata_logs\\pcap_botnet-capture-20110810-neris\\eve.json",
+  "ground_truth_file": "C:\\Users\\tom\\Desktop\\đè tem\\dataset\\test\\capture20110810.binetflow",
+  "certified_capture_verification": null,
+  "model_file": "C:\\Users\\tom\\Desktop\\đè tem\\outputs\\models\\system_traffic_ids.joblib",
+  "model_sha256": "087e52ff401e3a1dfcf2e577821799a0ede4ca43ea448317496fc280dc81cf99",
+  "threshold": 0.5042567405816275,
+  "sample_counts": {
+    "total_suricata_flows": 34714,
+    "matched_flows_clean": 17716,
+    "ambiguous_flows": 0,
+    "unmatched_flows": 16998,
+    "match_rate": 0.5103416489024601,
+    "excluded_background_flows": 2753288
+  },
+  "taxonomy_classes": {
+    "all_supported_classes": [
+      "normal",
+      "DoS",
+      "Probe",
+      "R2L",
+      "U2R"
+    ],
+    "present_in_evaluation": [
+      "R2L"
+    ],
+    "missing_in_evaluation": [
+      "normal",
+      "DoS",
+      "Probe",
+      "U2R"
+    ]
+  },
+  "multiclass_5class_metrics": {
+    "accuracy_percent": 0.011289230074508919,
+    "macro_f1_percent": 0.004515182300485382,
+    "weighted_f1_percent": 0.02257591150242691,
+    "per_class": {
+      "normal": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "DoS": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "Probe": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "R2L": {
+        "support": 17716,
+        "precision": 100.0,
+        "recall": 0.01,
+        "f1": 0.02
+      },
+      "U2R": {
+        "support": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "confusion_matrix_5x5": {
+      "classes": [
+        "normal",
+        "DoS",
+        "Probe",
+        "R2L",
+        "U2R"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          16602,
+          1112,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  "binary_metrics": {
+    "accuracy_percent": 15.703319033641904,
+    "precision_percent": 100.0,
+    "recall_percent": 15.703319033641904,
+    "f1_percent": 27.144111620645916,
+    "fpr_percent": 0.0,
+    "tn": 0,
+    "fp": 0,
+    "fn": 14934,
+    "tp": 2782
+  },
+  "performance": {
+    "ingest_seconds": 4.413538699969649,
+    "inference_seconds": 1.282707999984268,
+    "flows_per_second": 27063.057219901766
+  }
+}

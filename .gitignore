@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ---------------------------------------------------------------- Dữ liệu lớn (tải riêng, xem README)
+# CIC-IDS2017 pcap (~51 GB) + CSIC-2010 (~55 MB)
+dataset/
+*.pcap
+!samples/network/*.pcap
+!data2/*.pcap
+!samples_pcap/**/*.pcap
+archive/
+*.crdownload
+
+# ---------------------------------------------------------------- Kết quả sinh ra khi chạy pipeline nghiên cứu
+outputs/*
+!outputs/models/
+!outputs/metrics/
+outputs/metrics/*.csv
+!outputs/metrics/bundle_comparison.csv
+!outputs/metrics/honest_protocol.csv
+!outputs/metrics/multiseed_fpr02.csv
+
+# ---------------------------------------------------------------- Nền tảng (backend / frontend)
+backend/data/
+backend/models/web/v*/
+!backend/models/web/v20261130-162047/
+frontend/node_modules/
+frontend/dist/
+.env
+.claude/
+
+# ---------------------------------------------------------------- Khác
+BAO CAO.pdf
+Thumbs.db
+.DS_Store

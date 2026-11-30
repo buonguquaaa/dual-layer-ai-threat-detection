@@ -1,0 +1,2 @@
+﻿threshold,val_donbot_recall,val_benign_fpr,test_donbot_recall,test_benign_fpr,neris_recall,auc_benign_vs_donbot,target_recall
+0.8800000000000002,0.9912280701754386,0.009615384615384616,0.982740021574973,0.0,0.24202200825309492,0.994962132585994,0.7

@@ -1,0 +1,359 @@
+{
+  "version": "v20261130-162047",
+  "feature_names": [
+    "method_code",
+    "path_length",
+    "path_depth",
+    "path_entropy",
+    "query_length",
+    "query_param_count",
+    "query_entropy",
+    "special_char_ratio",
+    "digit_ratio",
+    "uppercase_ratio",
+    "has_encoded_chars",
+    "has_double_encoding",
+    "suspicious_extension",
+    "attack_token_count",
+    "ua_length",
+    "ua_entropy",
+    "is_known_scanner",
+    "is_known_bot",
+    "status_code",
+    "status_class",
+    "log_response_size",
+    "hour_of_day",
+    "day_of_week",
+    "win_request_count",
+    "win_4xx_rate",
+    "win_5xx_rate",
+    "win_unique_paths",
+    "win_unique_path_ratio",
+    "win_mean_interarrival",
+    "win_post_ratio",
+    "is_private_ip",
+    "is_ipv6",
+    "geo_resolved",
+    "geo_is_hosting",
+    "geo_risk_score"
+  ],
+  "scaler": {
+    "mean": [
+      0.19998254285184336,
+      2.826948445754261,
+      1.159682404897551,
+      3.3960810953802887,
+      2.1394716572181944,
+      0.7952589158015404,
+      2.2975284188627167,
+      0.05927990525536379,
+      0.0992230292541533,
+      0.037359984288122976,
+      0.31257023774453646,
+      0.0234253106826836,
+      0.2829694609014435,
+      0.05669254798802285,
+      4.287857991371788,
+      4.708621086978603,
+      0.06635898443040598,
+      0.09951665521041318,
+      235.18546037772904,
+      2.3447459439407328,
+      7.380717461518063,
+      13.159100084012525,
+      2.960405005837234,
+      2.3586797307558776,
+      0.09996116192922978,
+      0.02659486533205495,
+      1.9586940266653317,
+      0.711819779890185,
+      1.6211935344449993,
+      0.19329829494462902,
+      0.08462352568928458,
+      0.0,
+      0.0,
+      0.19512727352077947,
+      0.2416134790648868
+    ],
+    "scale": [
+      0.4157168859958015,
+      0.6513972941227072,
+      0.33463597693984204,
+      0.7703620132959085,
+      2.1700171528221763,
+      0.898983727493637,
+      2.2669550595603685,
+      0.06096183071284334,
+      0.08717319435354115,
+      0.06665855961557834,
+      0.46354081181789536,
+      0.15125000992428766,
+      0.450441722200187,
+      0.26542190957152656,
+      0.6944372563794075,
+      0.5564958265001511,
+      0.2489085567348909,
+      0.2993544563660451,
+      77.8498106250642,
+      0.7657586352840521,
+      2.0536912628032047,
+      5.225300500136552,
+      2.0247109844797477,
+      0.8389941383338084,
+      0.2082798655501742,
+      0.09216372162333071,
+      0.773405104859183,
+      0.27673052735925036,
+      0.8732544755921267,
+      0.2574595350331377,
+      0.2783206506697872,
+      1.0,
+      1.0,
+      0.3962986508294318,
+      0.13861714902774058
+    ],
+    "log1p": [
+      "path_length",
+      "path_depth",
+      "query_length",
+      "query_param_count",
+      "ua_length",
+      "attack_token_count",
+      "win_request_count",
+      "win_unique_paths",
+      "win_mean_interarrival"
+    ],
+    "clip": 8.0
+  },
+  "weights": {
+    "ae": 0.1,
+    "rf": 0.8,
+    "if": 0.1
+  },
+  "decision_threshold": 0.5,
+  "calibration": {
+    "ae": {
+      "base": 0.03974213823676109,
+      "ref": 0.4862175966799265
+    },
+    "if": {
+      "base": -0.0563904345035553,
+      "ref": 0.127850502729416
+    }
+  },
+  "weights_mode": "learned",
+  "weights_spec": {
+    "ae": 0.4,
+    "rf": 0.4,
+    "if": 0.2
+  },
+  "blend_threshold": 0.49214134474439103,
+  "fpr_budget": 0.01,
+  "created": "2026-11-30T16:23:18.460891+00:00",
+  "trigger": "bootstrap",
+  "seed": 42,
+  "dataset": {
+    "sources": [
+      "synthetic",
+      "csic2010"
+    ],
+    "rows_before_dedup": 131054,
+    "duplicates_removed": 0,
+    "label_conflicts_removed": 0,
+    "rows_after_dedup": 131054,
+    "n_attack": 36451,
+    "n_benign": 94603,
+    "attack_kinds": {
+      "csic_attack": 15964,
+      "flood": 5396,
+      "bruteforce": 3084,
+      "scanner": 3060,
+      "xss": 1020,
+      "ssrf": 964,
+      "cmdi": 832,
+      "xxe": 810,
+      "double": 808,
+      "crlf": 804,
+      "redirect": 804,
+      "log4shell": 777,
+      "sqli": 758,
+      "lfi": 725,
+      "traversal": 645
+    },
+    "n_source_ips": 5179,
+    "csic2010": {
+      "raw_requests": 97065,
+      "unique_requests": 34604,
+      "exact_duplicates_removed": 62461,
+      "label_conflict_keys_removed": 0,
+      "anomalous": 15964,
+      "normal": 18640
+    }
+  },
+  "splits": {
+    "train": 91653,
+    "calibration": 13938,
+    "test": 25463,
+    "grouped_by": "source_ip",
+    "feedback_rows": 0
+  },
+  "metrics": {
+    "ensemble": {
+      "f1": 0.9697,
+      "precision": 0.9768,
+      "recall": 0.9627,
+      "pr_auc": 0.997,
+      "roc_auc": 0.9987,
+      "fpr": 0.0086,
+      "n": 25463,
+      "threshold": 0.5
+    },
+    "rf": {
+      "f1": 0.9699,
+      "precision": 0.9625,
+      "recall": 0.9773,
+      "pr_auc": 0.9969,
+      "roc_auc": 0.9987,
+      "fpr": 0.0143,
+      "n": 25463,
+      "threshold": 0.5
+    },
+    "ae": {
+      "f1": 0.6682,
+      "precision": 0.943,
+      "recall": 0.5174,
+      "pr_auc": 0.7769,
+      "roc_auc": 0.8416,
+      "fpr": 0.0118,
+      "n": 25463,
+      "threshold": 0.5
+    },
+    "if": {
+      "f1": 0.4834,
+      "precision": 0.9142,
+      "recall": 0.3286,
+      "pr_auc": 0.7579,
+      "roc_auc": 0.8813,
+      "fpr": 0.0116,
+      "n": 25463,
+      "threshold": 0.5
+    },
+    "recall_by_kind": {
+      "bruteforce": 1.0,
+      "cmdi": 1.0,
+      "crlf": 1.0,
+      "csic_attack": 0.9267,
+      "double": 1.0,
+      "flood": 0.9724,
+      "lfi": 1.0,
+      "log4shell": 1.0,
+      "redirect": 1.0,
+      "scanner": 1.0,
+      "sqli": 0.9873,
+      "ssrf": 1.0,
+      "traversal": 1.0,
+      "xss": 0.9953,
+      "xxe": 1.0
+    },
+    "by_source": {
+      "csic2010": {
+        "ensemble": {
+          "f1": 0.9376,
+          "precision": 0.9487,
+          "recall": 0.9267,
+          "pr_auc": 0.9888,
+          "roc_auc": 0.9901,
+          "fpr": 0.0393,
+          "n": 6988,
+          "threshold": 0.5
+        },
+        "rf": {
+          "f1": 0.9368,
+          "precision": 0.9186,
+          "recall": 0.9557,
+          "pr_auc": 0.9884,
+          "roc_auc": 0.9901,
+          "fpr": 0.0664,
+          "n": 6988,
+          "threshold": 0.5
+        },
+        "ae": {
+          "f1": 0.393,
+          "precision": 1.0,
+          "recall": 0.2445,
+          "pr_auc": 0.772,
+          "roc_auc": 0.7855,
+          "fpr": 0.0,
+          "n": 6988,
+          "threshold": 0.5
+        },
+        "if": {
+          "f1": 0.0304,
+          "precision": 0.5647,
+          "recall": 0.0156,
+          "pr_auc": 0.5931,
+          "roc_auc": 0.7083,
+          "fpr": 0.0094,
+          "n": 6988,
+          "threshold": 0.5
+        }
+      },
+      "synthetic": {
+        "ensemble": {
+          "f1": 0.9948,
+          "precision": 0.9987,
+          "recall": 0.991,
+          "pr_auc": 0.9995,
+          "roc_auc": 0.9998,
+          "fpr": 0.0003,
+          "n": 18475,
+          "threshold": 0.5
+        },
+        "rf": {
+          "f1": 0.9965,
+          "precision": 0.9987,
+          "recall": 0.9944,
+          "pr_auc": 0.9998,
+          "roc_auc": 0.9999,
+          "fpr": 0.0003,
+          "n": 18475,
+          "threshold": 0.5
+        },
+        "ae": {
+          "f1": 0.8191,
+          "precision": 0.9291,
+          "recall": 0.7324,
+          "pr_auc": 0.9062,
+          "roc_auc": 0.9611,
+          "fpr": 0.015,
+          "n": 18475,
+          "threshold": 0.5
+        },
+        "if": {
+          "f1": 0.7097,
+          "precision": 0.9264,
+          "recall": 0.5752,
+          "pr_auc": 0.8732,
+          "roc_auc": 0.9512,
+          "fpr": 0.0122,
+          "n": 18475,
+          "threshold": 0.5
+        }
+      }
+    },
+    "onnx_parity_max_abs_diff_rf": 1e-06
+  },
+  "gate": {
+    "f1": 0.8,
+    "pr_auc": 0.85,
+    "max_f1_regression": 0.02,
+    "f1_ok": true,
+    "pr_auc_ok": true,
+    "passed": true
+  },
+  "elapsed_sec": 150.5,
+  "versions": {
+    "onnxruntime": "1.32.0",
+    "sklearn": "1.9.1"
+  }
+}

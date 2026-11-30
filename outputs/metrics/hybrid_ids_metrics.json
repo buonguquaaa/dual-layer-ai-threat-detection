@@ -1,0 +1,95 @@
+{
+  "classes": [
+    "normal",
+    "DoS",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "chosen_threshold": 0.7562,
+  "policy": "fpr_budget_2pct",
+  "validation": {
+    "recall": 0.9951,
+    "fpr": 0.0192,
+    "n": 2032
+  },
+  "holdout": {
+    "accuracy": 0.9967,
+    "macro_f1": 0.9312,
+    "weighted_f1": 0.9967,
+    "alert_recall": 0.9824,
+    "alert_fpr": 0.0003,
+    "per_class": {
+      "normal": {
+        "support": 32531,
+        "recall": 0.9984015246995174
+      },
+      "DoS": {
+        "support": 4232,
+        "recall": 0.9931474480151229
+      },
+      "Probe": {
+        "support": 1523,
+        "recall": 0.9973736047275115
+      },
+      "R2L": {
+        "support": 2194,
+        "recall": 0.9808568824065633
+      },
+      "U2R": {
+        "support": 19,
+        "recall": 0.7368421052631579
+      }
+    },
+    "confusion_matrix": [
+      [
+        32479,
+        27,
+        5,
+        16,
+        4
+      ],
+      [
+        23,
+        4203,
+        4,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        1519,
+        0,
+        2
+      ],
+      [
+        37,
+        3,
+        0,
+        2152,
+        2
+      ],
+      [
+        4,
+        0,
+        1,
+        0,
+        14
+      ]
+    ],
+    "n": 40499
+  },
+  "train_rows": 60000,
+  "val_rows": 2032,
+  "test_rows": 40499,
+  "label_distribution": {
+    "normal": 48829,
+    "DoS": 6212,
+    "R2L": 2546,
+    "Probe": 2349,
+    "U2R": 64
+  },
+  "dataset": "CIC-IDS2017 + CTU-13 benign + CTU-13 Donbot + Exploit Kit",
+  "created": "2026-11-03 18:12:36"
+}

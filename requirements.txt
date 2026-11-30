@@ -1,0 +1,20 @@
+# Phụ thuộc của hệ thống Phát hiện Xâm nhập Mạng (Hybrid NIDS: Suricata + ML).
+# Cài đặt: python -m pip install -r requirements.txt
+# Phiên bản dưới đây là bản đã kiểm chứng chạy được trên môi trường phát triển.
+
+# Học máy và xử lý dữ liệu
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+
+# Vẽ biểu đồ (chỉ dùng khi xuất hình)
+matplotlib==3.11.2
+
+# Kiểm thử
+pytest==9.2.0
+
+# Ghi chú: Suricata 8.0 chạy trong WSL Kali Linux, không cài qua pip.
+# Yêu cầu: wsl -d kali-linux -- suricata --build-info

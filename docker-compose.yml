@@ -1,0 +1,83 @@
+# Dual-Layer AI Threat Detection Platform — full stack
+#   docker compose up -d --build
+#   UI        http://localhost:8090      API docs  http://localhost:8000/docs
+#   demo site http://localhost:8081      (python dev-log/simulate.py --scenario mixed)
+name: threat-detection-platform
+
+x-backend-env: &backend-env
+  TDP_DATABASE_URL: postgresql+asyncpg://tdp:${POSTGRES_PASSWORD:-tdp_dev_password}@postgres:5432/tdp
+  TDP_REDIS_URL: redis://redis:6379/0
+  TDP_AUTO_CREATE_SCHEMA: "false"          # schema is managed by Alembic
+  TDP_NGINX_ACCESS_LOG: /var/log/demo-nginx/access.log
+  TDP_NETWORK_MODEL_DIR: /models/network
+  TDP_NETWORK_SAMPLES_DIR: /samples/network
+  TDP_SURICATA_MODE: auto                  # native Suricata inside the image
+  TDP_CSIC_PATH: /data/csic2010
+  TDP_GEOIP_DB: /geoip                     # drop GeoLite2-City.mmdb / GeoLite2-ASN.mmdb here (optional)
+  TDP_CORS_ORIGINS: '["http://localhost:8090","http://localhost:5173"]'
+  TDP_API_KEY: ${TDP_API_KEY:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: tdp
+      POSTGRES_USER: tdp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tdp_dev_password}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tdp -d tdp"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  demo-nginx:
+    image: nginx:1.27-alpine
+    ports: ["8081:80"]
+    volumes:
+      - ./infra/demo-nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./infra/demo-nginx/html:/usr/share/nginx/html:ro
+      - nginx-logs:/var/log/demo-nginx
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment: *backend-env
+    ports: ["8000:8000"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      demo-nginx: {condition: service_started}
+    volumes:
+      - ./outputs/models:/models/network:ro      # trained Hybrid NIDS bundles from the research pipeline
+      - ./samples/network:/samples/network:ro    # eve.json / pcap demo samples
+      - ./infra/geoip:/geoip:ro
+      - ./dataset/csic2010:/data/csic2010:ro      # CSIC-2010 raw files (used by retraining if present)
+      - nginx-logs:/var/log/demo-nginx:ro
+      - web-models:/app/models/web               # ONNX ensemble versions (retrain writes here)
+      - backend-data:/app/data                   # uploads, Suricata runs, flow CSVs
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports: ["${TDP_UI_PORT:-8090}:80"]
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  nginx-logs:
+  web-models:
+  backend-data:

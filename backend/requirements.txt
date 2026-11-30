@@ -1,0 +1,26 @@
+# Dual-Layer AI Threat Detection Platform — backend runtime
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
+pydantic-settings>=2.4
+python-multipart>=0.0.9
+sqlalchemy[asyncio]>=2.0.30
+asyncpg>=0.29
+aiosqlite>=0.20
+alembic>=1.13
+redis>=5.0
+watchdog>=4.0
+geoip2>=4.8
+httpx>=0.27
+
+# ML — Network RF bundle (must match the versions the joblib bundles were trained with)
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.6.0
+
+# ML — Web ONNX ensemble
+onnx>=1.16
+onnxruntime>=1.18
+skl2onnx>=1.17
