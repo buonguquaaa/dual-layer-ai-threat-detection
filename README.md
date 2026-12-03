@@ -14,7 +14,7 @@
 
 ![Tổng quan](docs/images/01_tong_quan.png)
 
-📄 **Đọc thêm:** [Báo cáo phân tích dự án chi tiết](docs/BAO_CAO_DU_AN.md) · [Gợi ý mô tả dự án cho CV](docs/CV.md) · [Pipeline nghiên cứu NIDS gốc](docs/RESEARCH_NIDS.md)
+📄 **Đọc thêm:** [Báo cáo phân tích dự án chi tiết](docs/BAO_CAO_DU_AN.md) · [Gợi ý mô tả dự án cho CV](docs/CV.md) · [Pipeline nghiên cứu NIDS gốc](docs/RESEARCH_NIDS.md) · [Liên kết với lab phân tích CVE thật](docs/CVE_LAB_INTEGRATION.md)
 
 ---
 

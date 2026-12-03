@@ -95,6 +95,8 @@ def _sample_path(st: AppState, sample: str, exts: tuple[str, ...]) -> Path:
 
 
 SAMPLE_INFO = {
+    "cve_2021_44228_log4shell": "CVE-2021-44228 (Log4Shell) THẬT — khai thác trong lab riêng (xem github.com/buonguquaaa/soc-home-lab/lab-04), rule tự viết đã kiểm chứng trên PCAP thật",
+    "cve_2021_41773_apache_rce": "CVE-2021-41773 + CVE-2021-42013 (Apache path traversal/RCE + bypass vá) THẬT — RCE thật (id, uname, /etc/passwd), xem github.com/buonguquaaa/soc-home-lab/lab-04",
     "ssh_bruteforce": "Dò mật khẩu SSH (chữ ký ET SCAN Potential SSH Scan) — được RF xác nhận (R2L)",
     "neutrino_exploit_kit": "Exploit kit Neutrino tải mã độc qua trình duyệt (malware-traffic-analysis)",
     "blackhole_exploit_kit": "Exploit kit Blackhole + chứng chỉ SSL nằm trong blacklist C2",
