@@ -31,7 +31,6 @@ backend/models/web/v*/
 frontend/node_modules/
 frontend/dist/
 .env
-.claude/
 
 # ---------------------------------------------------------------- Khác
 BAO CAO.pdf
